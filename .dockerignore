@@ -1,0 +1,8 @@
+.git
+.idea
+.settings
+backend
+**/node_modules
+**/dist
+**/target
+**/data
