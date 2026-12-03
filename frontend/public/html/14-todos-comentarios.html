@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0;url=/14-todos-comentarios">
+    <title>Mural de Avaliações | Librárvore</title>
+    <script>window.location.replace('/14-todos-comentarios');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="assets/css/librarvore.css">
+    <link rel="stylesheet" href="assets/css/telas.css">
+    <link rel="stylesheet" href="assets/css/tema.css">
+
+    <style>
+        /* Estilos exclusivos para o Feed de Avaliações */
+        .us-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .us-card-avaliacao {
+            background-color: var(--us-creme-menu, #fffae6);
+            border: 1px solid rgba(81, 54, 24, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .us-card-avaliacao__topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(81, 54, 24, 0.1);
+            padding-bottom: 12px;
+        }
+
+        .us-card-avaliacao__usuario {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .us-card-avaliacao__avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--us-dourado, #d9a544);
+            color: var(--us-texto-sobre-dourado, #513618);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .us-card-avaliacao__nome {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .us-card-avaliacao__data {
+            font-size: 13px;
+            opacity: 0.6;
+        }
+
+        .us-card-avaliacao__nota {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--us-dourado, #d9a544);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .us-card-avaliacao__nota svg {
+            width: 20px; height: 20px;
+        }
+
+        .us-card-avaliacao__texto {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--us-marrom-cafe, #513618);
+        }
+
+        .us-card-avaliacao__livro {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: rgba(217, 165, 68, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            text-decoration: none;
+            color: inherit;
+            transition: background-color 0.2s ease;
+        }
+
+        .us-card-avaliacao__livro:hover {
+            background-color: rgba(217, 165, 68, 0.2);
+        }
+
+        .us-card-avaliacao__capa {
+            width: 50px;
+            height: 75px;
+            border-radius: 4px;
+            background-color: #d9d9d9;
+            object-fit: cover;
+        }
+
+        .us-card-avaliacao__info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .us-card-avaliacao__info p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+    <script src="assets/js/preferencias.js"></script>
+</head>
+<body class="us-page">
+
+<!-- SPRITE (Cole o seu sprite completo aqui) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-estrela" viewBox="0 0 16 16"><polygon points="8 1 10.1 5.6 15 6.2 11.4 9.5 12.3 14.5 8 12 3.7 14.5 4.6 9.5 1 6.2 5.9 5.6" fill="currentColor"/></symbol>
+        <symbol id="i-casa" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 7v14" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-marcador" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-lampada" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M9 18h6M10 22h4" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m21 21-4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-configuracoes" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m16 17 5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+    </defs>
+</svg>
+
+<input type="checkbox" id="us-menu-toggle" class="us-menu-toggle">
+<a class="us-pular" href="#us-conteudo">Ir para o conteúdo</a>
+
+<div class="us-layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="us-sidebar" id="us-menu">
+        <a class="us-sidebar__logo" href="04-inicio.html">
+            <img class="us-logo--claro" src="assets/img/logo-librarvore-colorida.png" alt="Librárvore" height="109">
+            <img class="us-logo--escuro" src="assets/img/logo-librarvore-branca.png" alt="Librárvore" width="170" height="58">
+        </a>
+        <nav class="us-menu">
+            <div class="us-menu__grupo">
+                <p class="us-menu__titulo">Descubra seu Livro <svg class="us-icone"><use href="#i-baixo"/></svg></p>
+                <ul class="us-menu__lista">
+                    <li><a class="us-menu__item" href="04-inicio.html"><svg class="us-icone"><use href="#i-casa"/></svg>Início</a></li>
+                    <li><a class="us-menu__item" href="05-acervo.html"><svg class="us-icone"><use href="#i-livro"/></svg>Acervo</a></li>
+                    <li><a class="us-menu__item" href="13-melhores-avaliados.html"><svg class="us-icone"><use href="#i-estrela"/></svg>Melhores Avaliados</a></li>
+                    <!-- Novo link adicionado -->
+                    <li><a class="us-menu__item us-menu__item--ativo" aria-current="page" href="14-todos-comentarios.html"><svg class="us-icone"><use href="#i-usuario"/></svg>Mural de Avaliações</a></li>
+                </ul>
+            </div>
+            <hr class="us-menu__divisor">
+            <div class="us-menu__grupo">
+                <p class="us-menu__titulo">Seu Acervo <svg class="us-icone"><use href="#i-baixo"/></svg></p>
+                <ul class="us-menu__lista">
+                    <li><a class="us-menu__item" href="06-minha-lista.html"><svg class="us-icone"><use href="#i-coracao"/></svg>Minha Lista</a></li>
+                    <li><a class="us-menu__item" href="07-continuar-lendo.html"><svg class="us-icone"><use href="#i-marcador"/></svg>Continuar lendo</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <label for="us-menu-toggle" class="us-fundo-menu"></label>
+
+    <div class="us-conteudo">
+        <main id="us-conteudo">
+            <div class="us-destaque">
+                <header class="us-cabecalho">
+                    <p class="us-cabecalho__breadcrumb">Início › Mural de Avaliações</p>
+                    <div class="us-cabecalho__linha">
+                        <label for="us-menu-toggle" class="us-hamburger">
+                            <svg class="us-icone"><use href="#i-menu"/></svg>
+                        </label>
+                        <form class="us-busca">
+                            <svg class="us-icone"><use href="#i-busca"/></svg>
+                            <input class="us-busca__campo" type="search" placeholder="Buscar livro...">
+                        </form>
+                        <div class="us-perfil-menu">
+                            <button class="us-perfil">
+                                <span class="us-perfil__avatar">V</span>
+                                <span class="us-perfil__nome">Victor</span>
+                                <svg class="us-icone us-icone--seta"><use href="#i-baixo"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="us-pagina-titulo">
+                    <h1>Mural de Avaliações</h1>
+                    <p>Veja o que a comunidade Librárvore está lendo e comentando.</p>
+                </div>
+            </div>
+
+            <div class="us-corpo">
+                <!-- Filtros de Ordenação -->
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                    <ul class="us-chips">
+                        <li><a class="us-chip us-chip--ativo" href="#">Mais Recentes</a></li>
+                        <li><a class="us-chip" href="#">Mais Curtidos</a></li>
+                        <li><a class="us-chip" href="#">Notas 5</a></li>
+                    </ul>
+                    <a href="13-melhores-avaliados.html" class="us-botao us-botao--secundario us-botao--pequeno">Voltar ao Ranking</a>
+                </div>
+
+                <!-- FEED DE AVALIAÇÕES -->
+                <div class="us-feed">
+
+                    <!-- AVALIAÇÃO 1 -->
+                    <article class="us-card-avaliacao">
+                        <div class="us-card-avaliacao__topo">
+                            <div class="us-card-avaliacao__usuario">
+                                <div class="us-card-avaliacao__avatar">M</div>
+                                <div>
+                                    <div class="us-card-avaliacao__nome">Maria Silva</div>
+                                    <div class="us-card-avaliacao__data">Há 2 horas atrás</div>
+                                </div>
+                            </div>
+                            <div class="us-card-avaliacao__nota">
+                                <svg class="us-estrela"><use href="#i-estrela"/></svg> 5.0
+                            </div>
+                        </div>
+
+                        <p class="us-card-avaliacao__texto">"Simplesmente uma obra-prima! A escrita do Machado de Assis é afiada e irônica. A forma como o narrador defunto conduz a história nos faz refletir sobre a hipocrisia da sociedade. Recomendo demais!"</p>
+
+                        <a href="08-detalhes-livro.html" class="us-card-avaliacao__livro">
+                            <div class="us-card-avaliacao__capa" style="display:flex; align-items:center; justify-content:center; font-size:10px; color:#666;">CAPA</div>
+                            <div class="us-card-avaliacao__info">
+                                <h4>Memórias Póstumas de Brás Cubas</h4>
+                                <p>Machado de Assis</p>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- AVALIAÇÃO 2 -->
+                    <article class="us-card-avaliacao">
+                        <div class="us-card-avaliacao__topo">
+                            <div class="us-card-avaliacao__usuario">
+                                <div class="us-card-avaliacao__avatar" style="background-color: #667552; color: white;">J</div>
+                                <div>
+                                    <div class="us-card-avaliacao__nome">João Pedro</div>
+                                    <div class="us-card-avaliacao__data">Ontem</div>
+                                </div>
+                            </div>
+                            <div class="us-card-avaliacao__nota">
+                                <svg class="us-estrela"><use href="#i-estrela"/></svg> 4.5
+                            </div>
+                        </div>
+
+                        <p class="us-card-avaliacao__texto">"Muito bom, mas confesso que a leitura é um pouco densa no começo. Depois que você pega o ritmo, não consegue mais largar. O final me deixou pensando por dias."</p>
+
+                        <a href="08-detalhes-livro.html" class="us-card-avaliacao__livro">
+                            <div class="us-card-avaliacao__capa" style="display:flex; align-items:center; justify-content:center; font-size:10px; color:#666;">CAPA</div>
+                            <div class="us-card-avaliacao__info">
+                                <h4>Dom Casmurro</h4>
+                                <p>Machado de Assis</p>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- AVALIAÇÃO 3 -->
+                    <article class="us-card-avaliacao">
+                        <div class="us-card-avaliacao__topo">
+                            <div class="us-card-avaliacao__usuario">
+                                <div class="us-card-avaliacao__avatar" style="background-color: #d9a544;">A</div>
+                                <div>
+                                    <div class="us-card-avaliacao__nome">Ana Costa</div>
+                                    <div class="us-card-avaliacao__data">12 de Outubro, 2026</div>
+                                </div>
+                            </div>
+                            <div class="us-card-avaliacao__nota">
+                                <svg class="us-estrela"><use href="#i-estrela"/></svg> 5.0
+                            </div>
+                        </div>
+
+                        <p class="us-card-avaliacao__texto">"Que livro necessário! Apesar de ser uma distopia antiga, parece que foi escrito amanhã. A crítica ao controle e à manipulação da informação é assustadoramente atual."</p>
+
+                        <a href="08-detalhes-livro.html" class="us-card-avaliacao__livro">
+                            <div class="us-card-avaliacao__capa" style="display:flex; align-items:center; justify-content:center; font-size:10px; color:#666;">CAPA</div>
+                            <div class="us-card-avaliacao__info">
+                                <h4>1984</h4>
+                                <p>George Orwell</p>
+                            </div>
+                        </a>
+                    </article>
+
+                </div>
+
+                <div class="us-centralizar" style="margin-top: 20px;">
+                    <button class="us-botao us-botao--secundario">Carregar mais comentários</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- RODAPÉ -->
+        <footer class="us-rodape">
+            <div class="us-rodape__linha">
+                <a href="04-inicio.html"><img class="us-rodape__logo" src="assets/img/logo-librarvore-branca.png" alt="Librárvore" height="75"></a>
+                <nav>
+                    <ul class="us-rodape__links">
+                        <li><a href="04-inicio.html">Início</a></li>
+                        <li><a href="05-acervo.html">Acervo</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <hr class="us-rodape__divisor">
+            <p class="us-rodape__copy">© 2026 Librárvore. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+</div>
+
+<script src="assets/js/menu-perfil.js"></script>
+</body>
+</html>

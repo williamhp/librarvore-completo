@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#53613f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+    <title>Librárvore | Biblioteca digital</title>
+    <link rel="stylesheet" href="/assets/css/librarvore.css" />
+    <link rel="stylesheet" href="/assets/css/telas.css" />
+    <link rel="stylesheet" href="/assets/css/login.css" />
+    <link rel="stylesheet" href="/assets/css/tema.css" />
+    <script>
+      try { const p = JSON.parse(localStorage.getItem('librarvore:preferencias') || '{}'); document.documentElement.dataset.tema = p.tema || 'claro'; document.documentElement.dataset.tamanho = p.tamanho || 'medio'; } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

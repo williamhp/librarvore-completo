@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Librárvore</title>
+
+  <!-- Fonte do design (Figma): Hind 400 / 600 / 700.
+       Se o projeto principal já carrega a Hind, remova estas 3 linhas. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos da tela (todas as classes começam com "lg-" para não colidir com o CSS do projeto) -->
+  <link rel="stylesheet" href="assets/css/login.css">
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <script src="assets/js/preferencias.js"></script>
+</head>
+
+<body class="lg-page">
+
+  <!-- ===== Barra superior ===== -->
+  <header class="lg-header">
+    <a class="lg-logo" href="#" aria-label="Librárvore - página inicial"><!-- TODO: rota da página inicial -->
+      <!-- Logo branca com fundo transparente (assets/img/logo-librarvore.png) -->
+      <img src="assets/img/logo-librarvore-branca.png" alt="Librárvore - Livraria + Biblioteca" width="230" height="75">
+    </a>
+
+    <!-- Menu hambúrguer (somente telas pequenas) - funciona só com CSS, sem JavaScript -->
+    <input type="checkbox" id="lg-menu-toggle" class="lg-menu-toggle">
+    <label for="lg-menu-toggle" class="lg-hamburger">
+      <span class="lg-sr-only">Abrir ou fechar o menu</span>
+      <span class="lg-hamburger__barras" aria-hidden="true"></span>
+    </label>
+
+    <nav class="lg-nav" aria-label="Menu principal">
+      <ul class="lg-nav__lista">
+        <!-- TODO: trocar os href="#" pelas rotas reais do projeto -->
+        <li><a class="lg-nav__link lg-nav__link--ativo" href="04-inicio.html">Inicio</a></li>
+        <li><a class="lg-nav__link" href="05-acervo.html">Acervo</a></li>
+        <li><a class="lg-nav__link" href="#">Sobre</a></li>
+        <li><a class="lg-nav__link" href="#">Contato</a></li>
+      </ul>
+      <a class="lg-nav__login" href="#" aria-current="page">Login</a>
+    </nav>
+  </header>
+
+  <!-- ===== Conteúdo principal ===== -->
+  <main class="lg-main" id="conteudo">
+    <section class="lg-card" aria-labelledby="lg-titulo">
+      <h1 class="lg-card__titulo" id="lg-titulo">Login</h1>
+
+      <!-- TODO (integração): definir action/method e o envio conforme a lógica de login já existente
+           no projeto. Os atributos "name" abaixo (email, senha, lembrar) são os do design;
+           ajuste-os se o back-end esperar outros nomes. -->
+      <form class="lg-form" id="lg-form-login" action="#" method="post"><!-- BACK-END: após login válido, redirecionar para 04-inicio.html -->
+
+        <div class="lg-campo">
+          <label class="lg-sr-only" for="lg-email">Email</label>
+          <input class="lg-campo__input" type="email" id="lg-email" name="email"
+                 placeholder="Email" autocomplete="username" required>
+          <!-- ícone de envelope -->
+          <svg class="lg-campo__icone lg-campo__icone--email" viewBox="0 0 22 17" width="22" height="17" aria-hidden="true" focusable="false">
+            <rect x="0.75" y="0.75" width="20.5" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M1.5 2l9.5 7.5L20.5 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="lg-campo">
+          <label class="lg-sr-only" for="lg-senha">Senha</label>
+          <input class="lg-campo__input" type="password" id="lg-senha" name="senha"
+                 placeholder="Senha" autocomplete="current-password" required>
+          <!-- ícone de cadeado -->
+          <svg class="lg-campo__icone lg-campo__icone--senha" viewBox="0 0 22 30" width="22" height="30" aria-hidden="true" focusable="false">
+            <path d="M5.5 13V9a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2.75" y="13" width="16.5" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="11" cy="19" r="1.6" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="lg-opcoes">
+          <label class="lg-lembrar">
+            <!-- No design o campo aparece marcado. Remova "checked" se quiser que comece desmarcado. -->
+            <input class="lg-lembrar__input" type="checkbox" name="lembrar" value="1" checked>
+            <span class="lg-lembrar__texto">Lembrar de mim</span>
+          </label>
+          <a class="lg-link-esqueceu" href="02-esqueci-senha.html">Esqueceu a senha?</a>
+        </div>
+
+        <button class="lg-botao" type="submit">Entrar</button>
+
+        <p class="lg-cadastro">
+          Não tem uma&nbsp; conta?
+          <a class="lg-cadastro__link" href="#">Cadastra-se</a><!-- TODO: rota de cadastro -->
+        </p>
+      </form>
+    </section>
+  </main>
+
+<script src="assets/js/react-bridge.js"></script>
+</body>
+</html>

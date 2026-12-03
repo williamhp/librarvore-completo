@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0;url=/melhores-avaliados">
+  <title>Melhores Avaliados | Libr&aacute;rvore</title>
+  <script>window.location.replace('/melhores-avaliados');</script>
+  <link rel="stylesheet" href="/assets/css/librarvore.css">
+  <link rel="stylesheet" href="/assets/css/telas.css">
+  <link rel="stylesheet" href="/assets/css/tema.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: flex; background: #fef5d3; color: #513618; font-family: Hind, system-ui, sans-serif; }
+    .sidebar { position: sticky; top: 0; flex: 0 0 223px; width: 223px; height: 100vh; overflow-y: auto; padding: 22px 16px; background: #fffae6; box-shadow: 2px 0 10px #0002; }
+    .sidebar__logo { display: block; margin: 0 auto 24px; width: 150px; }
+    .sidebar__logo img { display: block; width: 100%; height: auto; }
+    .sidebar nav { display: grid; gap: 6px; }
+    .sidebar a:not(.sidebar__logo) { padding: 10px 12px; border-radius: 8px; color: inherit; text-decoration: none; }
+    .sidebar a:hover { background: #d9a54433; }
+    .sidebar .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar .nav-group-title { display: flex; justify-content: space-between; padding: 6px 12px 6px 14px; font-weight: 600; }
+    .sidebar .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar a.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 8px; }
+    .sidebar a.nav-item.active { background: #f4e5bd; box-shadow: inset 4px 0 #d9a544; color: #513618; font-weight: 600; }
+    .sidebar .nav-divider { width: 100%; height: 1px; margin: 0; border: 0; background: #51361826; }
+    .main-content { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 36px clamp(20px, 4vw, 56px); }
+    .site-footer { margin: 32px calc(-1 * clamp(20px, 4vw, 56px)) -36px; }
+    .back-main { display: inline-block; margin-bottom: 18px; color: inherit; }
+    .retry { display: none; padding: 8px 14px; border: 1px solid #513618; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+    .header-title { margin: 0 0 8px; color: #52613f; font-size: 32px; }
+    .header-subtitle { margin: 0 0 24px; opacity: .8; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; }
+    .filter { padding: 8px 16px; border: 1.5px solid #513618; border-radius: 20px; background: transparent; color: inherit; cursor: pointer; }
+    .filter[aria-pressed="true"] { background: #513618; color: #fff8df; }
+    .status { margin: 16px 0; }
+    .ranking-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr); gap: 20px; align-items: stretch; margin-top: 20px; }
+    .ranking-list, .book-preview { min-width: 0; border: 1px solid #d8cba7; border-radius: 10px; background: #fffdf5; box-shadow: 0 3px 12px #51361812; }
+    .ranking-list { overflow: hidden; }
+    .ranking-head, .ranking-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(100px, .55fr) 72px; gap: 12px; align-items: center; }
+    .ranking-head { min-height: 42px; padding: 8px 14px; background: #f2eddf; color: #6c5738; font-size: 13px; font-weight: 700; }
+    .ranking-row { width: 100%; min-height: 54px; padding: 9px 14px; border: 0; border-top: 1px solid #eee8d9; background: white; color: inherit; text-align: left; cursor: pointer; }
+    .ranking-row:nth-child(odd) { background: #faf8f1; }
+    .ranking-row:hover, .ranking-row[aria-pressed="true"] { background: #f4e9c6; }
+    .ranking-row[aria-pressed="true"] { box-shadow: inset 4px 0 #d9a544; }
+    .rank { color: #80663f; font-size: 14px; font-weight: 700; text-align: center; }
+    .row-title, .row-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row-title { font-weight: 600; }
+    .row-author { color: #74664f; font-size: 13px; }
+    .row-rating { color: #8b6415; font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; }
+    .book-preview { display: flex; flex-direction: column; align-items: center; padding: 20px; text-align: center; }
+    .preview-cover { display: block; width: min(100%, 210px); height: 280px; object-fit: contain; border-radius: 4px; background: #f3eedf; }
+    .preview-title { margin: 16px 0 5px; color: #424d32; font-size: 20px; }
+    .preview-author, .preview-category { margin: 3px 0; color: #74664f; }
+    .preview-rating { margin: 10px 0; color: #9a6b0a; font-size: 18px; font-weight: 700; }
+    .preview-details { margin-top: auto; padding: 9px 16px; border-radius: 7px; background: #667552; color: white; text-decoration: none; }
+    .preview-details:hover { background: #52613f; }
+    .review-toggle { margin-top: 10px; padding: 8px 14px; border: 1px solid #667552; border-radius: 8px; background: transparent; color: #52613f; cursor: pointer; }
+    .review-panel { width: 100%; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e4dcc7; text-align: left; }
+    .review-panel[hidden], .review-toggle[hidden] { display: none; }
+    .review-form { display: grid; gap: 7px; }
+    .review-form select, .review-form textarea { width: 100%; padding: 8px; border: 1px solid #b9ad91; border-radius: 7px; color: inherit; font: inherit; }
+    .review-form button { justify-self: start; padding: 8px 12px; border: 0; border-radius: 7px; background: #667552; color: white; cursor: pointer; }
+    .review-list { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .review-list li { padding-top: 8px; border-top: 1px solid #e4dcc7; overflow-wrap: anywhere; }
+    @media (max-width: 850px) { .ranking-layout { grid-template-columns: 1fr; } .book-preview { grid-row: 1; } }
+    @media (max-width: 680px) { body { display: block; } .sidebar { position: static; width: 100%; height: auto; } .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sidebar__logo { width: 110px; margin-bottom: 12px; } .main-content { padding: 24px 16px; } }
+    @media (max-width: 520px) { .ranking-head, .ranking-row { grid-template-columns: 32px minmax(0, 1fr) 58px; gap: 8px; padding-right: 9px; padding-left: 9px; } .ranking-head span:nth-child(3), .row-author { display: none; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="sidebar__logo" href="/inicio" aria-label="Libr&aacute;rvore, in&iacute;cio"><img src="/assets/img/logo-librarvore-colorida.png" alt="Libr&aacute;rvore"></a>
+    <nav aria-label="Navega&ccedil;&atilde;o principal">
+      <div class="nav-group">
+        <span class="nav-group-title">Descubra seu Livro <span aria-hidden="true">&#8964;</span></span>
+        <div class="nav-list">
+          <a class="nav-item" href="/inicio"><span aria-hidden="true">&#8962;</span>In&iacute;cio</a>
+          <a class="nav-item" href="/acervo"><span aria-hidden="true">&#9776;</span>Acervo</a>
+          <a class="nav-item active" href="/html/13-melhores-avaliados.html" aria-current="page"><span aria-hidden="true">&#9733;</span>Melhores Avaliados</a>
+        </div>
+      </div>
+      <hr class="nav-divider">
+      <div class="nav-group">
+        <span class="nav-group-title">Seu Acervo <span aria-hidden="true">&#8964;</span></span>
+        <div class="nav-list">
+          <a class="nav-item" href="/minha-lista"><span aria-hidden="true">&#9825;</span>Minha Lista</a>
+          <a class="nav-item" href="/continuar-lendo"><span aria-hidden="true">&#9635;</span>Continuar lendo</a>
+          <a class="nav-item" href="/inicio#us-t-sugestoes"><span aria-hidden="true">&#9734;</span>Sugest&atilde;o de Leitura</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <a class="back-main" href="/inicio">&#8592; Voltar</a>
+    <h1 class="header-title">Melhores Avaliados</h1>
+    <p class="header-subtitle">Os livros favoritos da nossa comunidade, ranqueados por nota.</p>
+    <ul class="filters" id="filters" aria-label="Filtrar ranking por categoria"></ul>
+    <p class="status" id="status" role="status">Carregando livros...</p>
+    <button class="retry" id="retry" type="button">Tentar novamente</button>
+    <section class="ranking-layout" aria-label="Ranking e detalhes do livro">
+      <div class="ranking-list" role="list" aria-label="Livros mais bem avaliados">
+        <div class="ranking-head" aria-hidden="true"><span>#</span><span>Título</span><span>Autor(es)</span><span>Nota</span></div>
+        <div id="books"></div>
+      </div>
+      <aside class="book-preview" id="preview" aria-live="polite">
+        <img class="preview-cover" id="preview-cover" alt="">
+        <h2 class="preview-title" id="preview-title">Selecione um livro</h2>
+        <p class="preview-author" id="preview-author"></p>
+        <p class="preview-category" id="preview-category"></p>
+        <p class="preview-rating" id="preview-rating"></p>
+        <a class="preview-details" id="preview-details" href="#" hidden>Ver detalhes</a>
+        <button class="review-toggle" id="review-toggle" type="button" hidden>Avaliar e comentar</button>
+        <section class="review-panel" id="review-panel" aria-label="Avaliações e comentários" hidden>
+          <h3>Avaliações e comentários</h3>
+          <form class="review-form" id="review-form">
+            <label for="review-rating">Sua nota</label>
+            <select id="review-rating"><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select>
+            <label for="review-comment">Comentário</label>
+            <textarea id="review-comment" rows="3" maxlength="2000" required placeholder="Conte o que achou deste livro"></textarea>
+            <button type="submit">Enviar avaliação</button>
+          </form>
+          <p id="review-message" role="status"></p>
+          <ul class="review-list" id="review-list"></ul>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="us-rodape site-footer">
+      <div class="us-rodape__linha">
+        <a href="/inicio" aria-label="Libr&aacute;rvore - p&aacute;gina inicial"><img class="us-rodape__logo" src="/assets/img/logo-librarvore-branca.png" alt="Libr&aacute;rvore"></a>
+      </div>
+      <hr class="us-rodape__divisor">
+      <p class="us-rodape__copy">&copy; 2026 Libr&aacute;rvore. Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <script>
+    const booksElement = document.getElementById('books');
+    const filtersElement = document.getElementById('filters');
+    const statusElement = document.getElementById('status');
+    const reviewToggle = document.getElementById('review-toggle');
+    const reviewPanel = document.getElementById('review-panel');
+    const reviewForm = document.getElementById('review-form');
+    const reviewMessage = document.getElementById('review-message');
+    const reviewList = document.getElementById('review-list');
+    let selectedBookId = null;
+    const preview = { cover: document.getElementById('preview-cover'), title: document.getElementById('preview-title'), author: document.getElementById('preview-author'), category: document.getElementById('preview-category'), rating: document.getElementById('preview-rating'), details: document.getElementById('preview-details') };
+    const fallbackCover = '/assets/img/logo-librarvore-colorida.png';
+    let activeCategory = '';
+    let books = [];
+    let availableCategories = [];
+    const retryButton = document.getElementById('retry');
+
+    function makeFilter(label, slug) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'filter';
+      button.textContent = label;
+      button.setAttribute('aria-pressed', String(activeCategory === slug));
+      button.addEventListener('click', () => { activeCategory = slug; renderFilters(); renderBooks(); });
+      item.append(button);
+      return item;
+    }
+
+    function renderFilters() {
+      filtersElement.replaceChildren(makeFilter('Top 50 Geral', ''));
+      availableCategories.forEach(([slug, name]) => filtersElement.append(makeFilter(name, slug)));
+    }
+
+    function renderBooks() {
+      const shownBooks = books;
+      booksElement.replaceChildren();
+      statusElement.textContent = `Exibindo ${shownBooks.length} ${shownBooks.length === 1 ? 'livro' : 'livros'} mais bem avaliados`;
+      if (!shownBooks.length) {
+        statusElement.textContent = 'Nenhum livro avaliado encontrado nesta categoria.';
+        preview.cover.removeAttribute('src');
+        preview.title.textContent = 'Nenhum livro encontrado';
+        preview.author.textContent = preview.category.textContent = preview.rating.textContent = '';
+        preview.details.hidden = true;
+        return;
+      }
+      shownBooks.forEach((book, index) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'ranking-row';
+        row.setAttribute('role', 'listitem');
+        const detailsUrl = `/detalhes/${encodeURIComponent(book.id)}`;
+        const rating = Number(book.notaMedia) || 0;
+        const rank = document.createElement('span'); rank.className = 'rank'; rank.textContent = String(index + 1);
+        const title = document.createElement('span'); title.className = 'row-title'; title.textContent = book.titulo;
+        const author = document.createElement('p');
+        author.className = 'row-author'; author.textContent = book.autor || 'Autor não informado';
+        const score = document.createElement('span'); score.className = 'row-rating'; score.textContent = rating ? `★ ${rating.toFixed(1)}` : '—';
+        row.append(rank, title, author, score);
+        row.addEventListener('click', () => selectBook(book, index));
+        booksElement.append(row);
+      });
+      selectBook(shownBooks[0], 0);
+    }
+
+    function selectBook(book, index) {
+      const rating = Number(book.notaMedia) || 0;
+      const detailsUrl = `/detalhes/${encodeURIComponent(book.id)}`;
+      [...booksElement.children].forEach((row, rowIndex) => row.setAttribute('aria-pressed', String(rowIndex === index)));
+      delete preview.cover.dataset.fallback;
+      preview.cover.src = book.capaUrl || fallbackCover;
+      preview.cover.alt = `Capa de ${book.titulo}`;
+      preview.cover.onerror = () => { if (preview.cover.dataset.fallback) return; preview.cover.dataset.fallback = 'true'; preview.cover.src = fallbackCover; };
+      preview.title.textContent = book.titulo || 'Título não informado';
+      preview.author.textContent = `Autor(es)  ${book.autor || 'Não informado'}`;
+      preview.category.textContent = book.categoria?.nome ? `Categoria  ${book.categoria.nome}` : '';
+      preview.rating.textContent = `★ ${rating ? rating.toFixed(1) : 'Sem nota'}`;
+      preview.details.href = detailsUrl;
+      preview.details.hidden = false;
+      selectedBookId = book.id;
+      reviewToggle.hidden = false;
+      reviewPanel.hidden = true;
+      reviewMessage.textContent = '';
+      loadReviews(book.id);
+    }
+
+    reviewToggle.addEventListener('click', () => { reviewPanel.hidden = !reviewPanel.hidden; });
+    async function loadReviews(bookId) {
+      reviewList.replaceChildren();
+      try {
+        const response = await fetch(`/api/livros/${encodeURIComponent(bookId)}/avaliacoes`);
+        if (!response.ok) throw new Error();
+        const reviews = await response.json();
+        if (selectedBookId !== bookId) return;
+        reviews.forEach((review) => {
+          const item = document.createElement('li');
+          const author = document.createElement('strong'); author.textContent = `${review.autor} · ★ ${review.nota}/5`;
+          const comment = document.createElement('p'); comment.textContent = review.comentario;
+          item.append(author, comment); reviewList.append(item);
+        });
+        if (!reviews.length) reviewMessage.textContent = 'Ainda não há comentários. Seja o primeiro!';
+      } catch { reviewMessage.textContent = 'Não foi possível carregar os comentários.'; }
+    }
+    reviewForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+      if (!token) { reviewMessage.textContent = 'Entre na sua conta para avaliar e comentar.'; return; }
+      const button = reviewForm.querySelector('button[type="submit"]'); button.disabled = true;
+      try {
+        const response = await fetch(`/api/livros/${encodeURIComponent(selectedBookId)}/avaliacoes`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ nota: Number(document.getElementById('review-rating').value), comentario: document.getElementById('review-comment').value })
+        });
+        if (!response.ok) throw new Error();
+        document.getElementById('review-comment').value = '';
+        reviewMessage.textContent = 'Sua avaliação foi salva.';
+        await loadReviews(selectedBookId);
+      } catch { reviewMessage.textContent = 'Não foi possível salvar. Entre na sua conta e tente novamente.'; }
+      finally { button.disabled = false; }
+    });
+
+    async function loadBooks(category = activeCategory) {
+      activeCategory = category;
+      renderFilters();
+      booksElement.replaceChildren();
+      retryButton.style.display = 'none';
+      statusElement.textContent = 'Carregando livros...';
+      try {
+        const suffix = category ? `?categoria=${encodeURIComponent(category)}` : '';
+        let response = await fetch(`/api/livros/melhores${suffix}`);
+        let rankedEndpoint = response.ok;
+        if (!response.ok) response = await fetch(`/api/livros${suffix}`);
+        if (!response.ok) throw new Error('Falha ao carregar os livros.');
+        books = await response.json();
+        if (!rankedEndpoint) {
+          if (category) books = books.filter((book) => book.categoria?.slug === category);
+          books.sort((a, b) => (Number(b.notaMedia) || 0) - (Number(a.notaMedia) || 0));
+          books = books.slice(0, 50);
+        }
+        if (!category) {
+          const categories = new Map();
+          books.forEach((book) => {
+            if (book.categoria?.slug && book.categoria?.nome) categories.set(book.categoria.slug, book.categoria.nome);
+          });
+          availableCategories = [...categories.entries()].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+        }
+        renderFilters();
+        renderBooks();
+      } catch {
+        statusElement.textContent = 'N\u00e3o foi poss\u00edvel carregar os livros. Verifique se o backend est\u00e1 ativo.';
+        retryButton.style.display = 'inline-block';
+      }
+    }
+
+    retryButton.addEventListener('click', () => loadBooks());
+
+    loadBooks();
+  </script>
+</body>
+</html>
+
+

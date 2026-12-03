@@ -1,0 +1,14 @@
+@Entity
+public class Avaliacao {
+    @Id @GeneratedValue Long id;
+    @ManyToOne Usuario usuario;
+    @ManyToOne Livro livro;
+    private Integer nota; // 1 a 5
+    private String comentario;
+    private LocalDateTime dataCriacao;
+}
+
+@GetMapping("/avaliacoes")
+public List<Avaliacao> listarTodas() {
+    return avaliacaoRepo.findAllByOrderByDataCriacaoDesc();
+}

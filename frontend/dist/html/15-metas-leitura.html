@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0;url=/minha-meta">
+    <title>Minha Meta | Librárvore</title>
+    <script>window.location.replace('/minha-meta');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="assets/css/librarvore.css">
+    <link rel="stylesheet" href="assets/css/telas.css">
+    <link rel="stylesheet" href="assets/css/tema.css">
+
+    <style>
+        /* Estilos exclusivos do Dashboard de Metas */
+        .us-dashboard-hero {
+            position: relative;
+            background: linear-gradient(rgba(66, 77, 50, 0.8), rgba(66, 77, 50, 0.9)), url('../img/fundo-biblioteca.jpg') center/cover;
+            border-radius: 24px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .us-dashboard-avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background-color: var(--us-dourado);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 700; color: var(--us-texto-sobre-dourado);
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .us-dashboard-stats {
+            display: flex; gap: 32px; margin-top: 24px;
+            background: rgba(255,255,255,0.1);
+            padding: 16px 32px; border-radius: 16px;
+            backdrop-filter: blur(4px);
+        }
+
+        .us-dashboard-stat { text-align: center; }
+        .us-dashboard-stat strong { display: block; font-size: 20px; }
+        .us-dashboard-stat span { font-size: 13px; opacity: 0.8; }
+
+        .us-grid-metas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .us-grid-metas { grid-template-columns: 1fr; }
+            .us-dashboard-stats { flex-direction: column; gap: 16px; padding: 16px; }
+        }
+
+        .us-card-meta-form {
+            display: flex; flex-direction: column; gap: 16px;
+        }
+
+        .us-card-meta-form label { font-size: 14px; font-weight: 500; opacity: 0.8; }
+        .us-card-meta-form input {
+            width: 100%; padding: 12px 16px; border-radius: 8px;
+            border: 1px solid rgba(var(--us-marrom-rgb), 0.3);
+            background: var(--us-creme-pagina); color: var(--us-marrom-cafe);
+            font-family: inherit; font-size: 16px;
+        }
+
+        /* Destaque para a dica de recompensa */
+        .us-cupom-destaque {
+            background: rgba(217, 165, 68, 0.15);
+            border: 1px dashed var(--us-dourado);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 24px;
+        }
+        .us-cupom-destaque strong { color: var(--us-dourado); font-size: 18px; display: block; margin-bottom: 4px;}
+    </style>
+    <script src="assets/js/preferencias.js"></script>
+</head>
+<body class="us-page">
+
+<!-- SPRITE DE ÍCONES -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-estrela" viewBox="0 0 16 16"><polygon points="8 1 10.1 5.6 15 6.2 11.4 9.5 12.3 14.5 8 12 3.7 14.5 4.6 9.5 1 6.2 5.9 5.6" fill="currentColor"/></symbol>
+        <symbol id="i-casa" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 7v14" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-marcador" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m21 21-4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+        <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m16 17 5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+    </defs>
+</svg>
+
+<input type="checkbox" id="us-menu-toggle" class="us-menu-toggle">
+<a class="us-pular" href="#us-conteudo">Ir para o conteúdo</a>
+
+<div class="us-layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="us-sidebar" id="us-menu">
+        <a class="us-sidebar__logo" href="04-inicio.html">
+            <img class="us-logo--claro" src="assets/img/logo-librarvore-colorida.png" alt="Librárvore" height="109">
+            <img class="us-logo--escuro" src="assets/img/logo-librarvore-branca.png" alt="Librárvore" width="170" height="58">
+        </a>
+        <nav class="us-menu">
+            <div class="us-menu__grupo">
+                <p class="us-menu__titulo">Descubra seu Livro <svg class="us-icone"><use href="#i-baixo"/></svg></p>
+                <ul class="us-menu__lista">
+                    <li><a class="us-menu__item" href="04-inicio.html"><svg class="us-icone"><use href="#i-casa"/></svg>Início</a></li>
+                    <li><a class="us-menu__item" href="05-acervo.html"><svg class="us-icone"><use href="#i-livro"/></svg>Acervo</a></li>
+                </ul>
+            </div>
+            <hr class="us-menu__divisor">
+            <div class="us-menu__grupo">
+                <p class="us-menu__titulo">Seu Acervo <svg class="us-icone"><use href="#i-baixo"/></svg></p>
+                <ul class="us-menu__lista">
+                    <li><a class="us-menu__item" href="06-minha-lista.html"><svg class="us-icone"><use href="#i-coracao"/></svg>Minha Lista</a></li>
+                    <li><a class="us-menu__item" href="07-continuar-lendo.html"><svg class="us-icone"><use href="#i-marcador"/></svg>Continuar lendo</a></li>
+                    <li><a class="us-menu__item us-menu__item--ativo" aria-current="page" href="14-metas-leitura.html"><svg class="us-icone"><use href="#i-estrela"/></svg>Minha Meta</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <label for="us-menu-toggle" class="us-fundo-menu"></label>
+
+    <div class="us-conteudo">
+        <main id="us-conteudo">
+
+            <!-- CABEÇALHO -->
+            <div class="us-destaque">
+                <header class="us-cabecalho">
+                    <p class="us-cabecalho__breadcrumb">Início › Minha Meta</p>
+                    <div class="us-cabecalho__linha">
+                        <label for="us-menu-toggle" class="us-hamburger"><svg class="us-icone"><use href="#i-menu"/></svg></label>
+                        <form class="us-busca">
+                            <svg class="us-icone"><use href="#i-busca"/></svg>
+                            <input class="us-busca__campo" type="search" placeholder="Buscar livro...">
+                        </form>
+                        <div class="us-perfil-menu">
+                            <button class="us-perfil">
+                                <span class="us-perfil__avatar">V</span>
+                                <span class="us-perfil__nome">Victor</span>
+                                <svg class="us-icone us-icone--seta"><use href="#i-baixo"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            </div>
+
+            <div class="us-corpo">
+
+                <!-- HERO DO PERFIL (Baseado na imagem do Dashboard) -->
+                <div class="us-dashboard-hero">
+                    <div class="us-dashboard-avatar">V</div>
+                    <h2 style="font-size: 28px; font-weight: 700; margin: 0;">Victor Silva</h2>
+                    <span style="background: var(--us-dourado); color: var(--us-texto-sobre-dourado); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 8px;">Leitor Voraz</span>
+
+                    <div class="us-dashboard-stats">
+                        <div class="us-dashboard-stat">
+                            <strong>14</strong>
+                            <span>Livros Lidos</span>
+                        </div>
+                        <div class="us-dashboard-stat">
+                            <strong>4.320</strong>
+                            <span>Páginas Lidas</span>
+                        </div>
+                        <div class="us-dashboard-stat">
+                            <strong>70%</strong>
+                            <span>Da Meta Anual</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABAS DE NAVEGAÇÃO -->
+                <ul class="us-chips" style="margin-bottom: 24px; border-bottom: 1px solid rgba(var(--us-marrom-rgb), 0.1); padding-bottom: 16px;">
+                    <li><a class="us-chip us-chip--ativo" href="#">Meta de Leitura</a></li>
+                    <li><a class="us-chip" href="07-continuar-lendo.html">Lendo Agora</a></li>
+                    <li><a class="us-chip" href="06-minha-lista.html">Lista de Desejos</a></li>
+                </ul>
+
+                <!-- GRID DE METAS (Cards) -->
+                <div class="us-grid-metas">
+
+                    <!-- Card 1: Progresso Atual -->
+                    <div class="us-cartao">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h3 style="font-size: 20px; font-weight: 600;">Progresso Anual (2026)</h3>
+                            <span style="background: rgba(92, 107, 58, 0.15); color: #5c6b3a; font-weight: 600; padding: 4px 12px; border-radius: 20px; font-size: 12px;">70% concluído</span>
+                        </div>
+                        <p style="font-size: 15px; opacity: 0.8; margin-bottom: 16px;">Você já leu <strong style="color: var(--us-marrom-cafe);">14 de 20 livros</strong> planejados para este ano.</p>
+
+                        <!-- Barra de Progresso -->
+                        <div class="us-progresso" style="height: 12px; margin-bottom: 16px; background: rgba(var(--us-marrom-rgb), 0.1);">
+                            <span class="us-progresso__barra" style="width: 70%;"></span>
+                        </div>
+
+                        <p style="font-size: 13px; opacity: 0.7;">Ritmo ideal: <strong>1 livro a cada 18 dias</strong> para bater a meta.</p>
+
+                        <!-- Dica de Negócio: Recompensas -->
+                        <div class="us-cupom-destaque">
+                            <strong>Quase lá! 🎁</strong>
+                            <p style="font-size: 14px; margin: 0; opacity: 0.9;">Faltam apenas 6 livros para você desbloquear um cupom de <strong>15% OFF</strong> na sua próxima compra!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Ajustar Meta -->
+                    <div class="us-cartao">
+                        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 20px;">Ajustar Minha Meta</h3>
+
+                        <form class="us-card-meta-form">
+                            <div>
+                                <label for="meta-livros">Quantos livros você quer ler este ano?</label>
+                                <input type="number" id="meta-livros" value="20" min="1">
+                            </div>
+                            <div>
+                                <label for="meta-paginas">Meta diária de páginas (opcional)</label>
+                                <input type="number" id="meta-paginas" value="15" min="1">
+                            </div>
+                            <button type="button" class="us-botao" style="margin-top: 8px;" onclick="alert('Meta atualizada com sucesso!')">
+                                Salvar Nova Meta
+                            </button>
+                        </form>
+
+                        <!-- Dica de Negócio: Conversão de Vendas -->
+                        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px dashed rgba(var(--us-marrom-rgb), 0.2);">
+                            <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Sugestão para bater sua meta</h4>
+                            <p style="font-size: 14px; opacity: 0.8; margin-bottom: 12px;">Baseado no seu ritmo, separamos livros curtos e empolgantes para você:</p>
+                            <a href="05-acervo.html" class="us-botao us-botao--secundario" style="display: inline-flex; padding: 8px 16px; font-size: 14px;">
+                                Ver Livros Recomendados
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- RODAPÉ -->
+        <footer class="us-rodape">
+            <div class="us-rodape__linha">
+                <a href="04-inicio.html"><img class="us-rodape__logo" src="assets/img/logo-librarvore-branca.png" alt="Librárvore" height="75"></a>
+                <nav>
+                    <ul class="us-rodape__links">
+                        <li><a href="04-inicio.html">Início</a></li>
+                        <li><a href="05-acervo.html">Acervo</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <hr class="us-rodape__divisor">
+            <p class="us-rodape__copy">© 2026 Librárvore. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>
